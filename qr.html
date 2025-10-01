@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الطعام - مطعم الدجاج المقلي</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(to right, #d32f2f, #b71c1c);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-left: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* تصنيفات القائمة */
+        .categories {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .categories h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #d32f2f;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .categories h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background-color: #d32f2f;
+        }
+        
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            background-color: white;
+            border: 2px solid #d32f2f;
+            color: #d32f2f;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active, 
+        .category-btn:hover {
+            background-color: #d32f2f;
+            color: white;
+        }
+        
+        /* عناصر القائمة */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+        
+        .item-details {
+            padding: 20px;
+        }
+        
+        .item-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .item-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .item-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        
+        .add-to-cart {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #b71c1c;
+        }
+        
+        /* سلة التسوق */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.open {
+            left: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-header h3 {
+            font-size: 22px;
+            color: #d32f2f;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-left: 10px;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #d32f2f;
+            font-weight: 500;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .item-quantity {
+            margin: 0 10px;
+            font-weight: 500;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #d32f2f;
+            cursor: pointer;
+            margin-right: auto;
+            font-size: 14px;
+        }
+        
+        .cart-total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #d32f2f;
+        }
+        
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #b71c1c;
+        }
+        
+        .cart-icon {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #d32f2f;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ffc107;
+            color: #333;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+        
+        .footer-section p, 
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+        
+        .footer-section a:hover {
+            color: #ffc107;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #d32f2f;
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+            color: #999;
+        }
+        
+        /* QR Code Section */
+        .qr-section {
+            text-align: center;
+            padding: 50px 0;
+            background-color: #f0f0f0;
+            margin: 40px 0;
+        }
+        
+        .qr-code {
+            display: inline-block;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .qr-instructions {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-sidebar {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .category-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 80%;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiNkMzJmMmYiLz4KPHBhdGggZD0iTTE1IDM1TDM1IDE1TTE1IDE1TDM1IDM1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz4KPC9zdmc+" alt="شعار المطعم">
+                    <span>مطعم الدجاج المقلي</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">القائمة</a></li>
+                        <li><a href="#">العروض</a></li>
+                        <li><a href="#">فروعنا</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="container">
+            <h1>أشهى وجبات الدجاج المقلي</h1>
+            <p>استمتع بمذاق الدجاج المقلي الشهي مع أصنافنا المتنوعة واللذيذة. طازج، مقرمش، وبأسعار مناسبة للجميع.</p>
+            <a href="#menu" class="cta-button">اطلب الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم QR Code -->
+    <section class="qr-section">
+        <div class="container">
+            <h2>مسح QR Code لعرض القائمة</h2>
+            <div class="qr-code">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTUgMTVIMzVWMzVIMTVWMTVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMTUgNjVIMzVWODVIMTVWNjVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMTUgMTE1SDM1VjEzNUgxNVYxMTVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNjUgMTVIMzg1VjM1SDY1VjE1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTY1IDY1SDg1Vjg1SDY1VjY1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTY1IDExNUg4NVYxMzVINjVWMTE1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTExNSAxNUgxMzVWMzVIMTE1VjE1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTExNSA2NUgxMzVWODVIMTE1VjY1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTExNSAxMTVIMTM1VjEzNUgxMTVWMTE1WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+" alt="QR Code">
+            </div>
+            <p class="qr-instructions">يمكنك مسح رمز الاستجابة السريعة أعلاه باستخدام كاميرا هاتفك الذكي للوصول مباشرة إلى قائمة الطعام الإلكترونية.</p>
+        </div>
+    </section>
+
+    <!-- القائمة -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="categories">
+                <h2>قائمة الطعام</h2>
+                <div class="category-buttons">
+                    <button class="category-btn active" data-category="all">الكل</button>
+                    <button class="category-btn" data-category="meals">الوجبات</button>
+                    <button class="category-btn" data-category="sandwiches">سندويشات</button>
+                    <button class="category-btn" data-category="appetizers">مقبلات</button>
+                    <button class="category-btn" data-category="drinks">مشروبات</button>
+                </div>
+            </div>
+
+            <div class="menu-items">
+                <!-- وجبات -->
+                <div class="menu-item" data-category="meals">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="وجبة دجاج مقلي">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">وجبة الدجاج المقلي الكلاسيكية</h3>
+                        <p class="item-description">قطع دجاج مقلي مقرمش مع البطاطس المقلية وخبز الذرة والصلصة الخاصة</p>
+                        <div class="item-price">
+                            <span class="price">25.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="meals">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="وجبة دجاج مشوي">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">وجبة الدجاج المشوي</h3>
+                        <p class="item-description">قطع دجاج مشوي بخلطة خاصة مع الأرز البسمتي والسلطة</p>
+                        <div class="item-price">
+                            <span class="price">30.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سندويشات -->
+                <div class="menu-item" data-category="sandwiches">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="سندويش برجر دجاج">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">برجر الدجاج المقرمش</h3>
+                        <p class="item-description">برجر دجاج مقرمش مع الخس والطماطم والمايونيز الخاص</p>
+                        <div class="item-price">
+                            <span class="price">18.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="sandwiches">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="سندويش شاورما">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">سندويش شاورما الدجاج</h3>
+                        <p class="item-description">شاورما دجاج مع الخضار والصلصة الخاصة في خبز طازج</p>
+                        <div class="item-price">
+                            <span class="price">16.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مقبلات -->
+                <div class="menu-item" data-category="appetizers">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="بطاطس مقلية">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">بطاطس مقلية</h3>
+                        <p class="item-description">بطاطس مقلية مقرمشة مع الصلصة الخاصة</p>
+                        <div class="item-price">
+                            <span class="price">8.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="appetizers">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="أجنحة دجاج">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">أجنحة دجاج حارة</h3>
+                        <p class="item-description">أجنحة دجاج مقلية مع الصلصة الحارة الخاصة</p>
+                        <div class="item-price">
+                            <span class="price">22.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروبات -->
+                <div class="menu-item" data-category="drinks">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="مشروبات غازية">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">مشروبات غازية</h3>
+                        <p class="item-description">بيبسي، ميرندا، سفن أب (حجم وسط)</p>
+                        <div class="item-price">
+                            <span class="price">5.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="drinks">
+                    <div class="item-image">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="عصير برتقال">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">عصير برتقال طازج</h3>
+                        <p class="item-description">عصير برتقال طازج 100%</p>
+                        <div class="item-price">
+                            <span class="price">12.00 ر.س</span>
+                            <button class="add-to-cart">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سلة التسوق -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- سيتم إضافة العناصر هنا ديناميكيًا -->
+        </div>
+        <div class="cart-total">المجموع: <span id="total-price">0.00</span> ر.س</div>
+        <button class="checkout-btn">إتمام الطلب</button>
+    </div>
+
+    <!-- أيقونة السلة -->
+    <div class="cart-icon">
+        <span>🛒</span>
+        <span class="cart-count">0</span>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المطعم</h3>
+                    <p>نقدم أشهى وجبات الدجاج المقلي بأعلى معايير الجودة والنظافة، مع خدمة سريعة وتوصيل مجاني.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <p><a href="#">القائمة</a></p>
+                    <p><a href="#">العروض</a></p>
+                    <p><a href="#">فروعنا</a></p>
+                    <p><a href="#">اتصل بنا</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <p>الهاتف: 0123456789</p>
+                    <p>البريد الإلكتروني: info@restaurant.com</p>
+                    <p>العنوان: المدينة، الشارع الرئيسي</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 مطعم الدجاج المقلي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات القائمة
+        const menuItems = [
+            {
+                id: 1,
+                name: "وجبة الدجاج المقلي الكلاسيكية",
+                description: "قطع دجاج مقلي مقرمش مع البطاطس المقلية وخبز الذرة والصلصة الخاصة",
+                price: 25.00,
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "وجبة الدجاج المشوي",
+                description: "قطع دجاج مشوي بخلطة خاصة مع الأرز البسمتي والسلطة",
+                price: 30.00,
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "برجر الدجاج المقرمش",
+                description: "برجر دجاج مقرمش مع الخس والطماطم والمايونيز الخاص",
+                price: 18.00,
+                category: "sandwiches",
+                image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "سندويش شاورما الدجاج",
+                description: "شاورما دجاج مع الخضار والصلصة الخاصة في خبز طازج",
+                price: 16.00,
+                category: "sandwiches",
+                image: "https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "بطاطس مقلية",
+                description: "بطاطس مقلية مقرمشة مع الصلصة الخاصة",
+                price: 8.00,
+                category: "appetizers",
+                image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "أجنحة دجاج حارة",
+                description: "أجنحة دجاج مقلية مع الصلصة الحارة الخاصة",
+                price: 22.00,
+                category: "appetizers",
+                image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 7,
+                name: "مشروبات غازية",
+                description: "بيبسي، ميرندا، سفن أب (حجم وسط)",
+                price: 5.00,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 8,
+                name: "عصير برتقال طازج",
+                description: "عصير برتقال طازج 100%",
+                price: 12.00,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        // سلة التسوق
+        let cart = [];
+        const cartIcon = document.querySelector('.cart-icon');
+        const cartSidebar = document.querySelector('.cart-sidebar');
+        const closeCart = document.querySelector('.close-cart');
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const totalPriceElement = document.getElementById('total-price');
+        const cartCount = document.querySelector('.cart-count');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const menuItemsContainer = document.querySelector('.menu-items');
+        const checkoutBtn = document.querySelector('.checkout-btn');
+
+        // فتح وإغلاق سلة التسوق
+        cartIcon.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+
+        // تصفية العناصر حسب التصنيف
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // إزالة النشاط من جميع الأزرار
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // إضافة النشاط للزر المختار
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                filterMenuItems(category);
+            });
+        });
+
+        // وظيفة تصفية عناصر القائمة
+        function filterMenuItems(category) {
+            const allItems = document.querySelectorAll('.menu-item');
+            
+            allItems.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // إضافة عنصر إلى السلة
+        document.querySelectorAll('.add-to-cart').forEach((button, index) => {
+            button.addEventListener('click', () => {
+                const item = menuItems[index];
+                addToCart(item);
+            });
+        });
+
+        // وظيفة إضافة عنصر إلى السلة
+        function addToCart(item) {
+            const existingItem = cart.find(cartItem => cartItem.id === item.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            cartSidebar.classList.add('open');
+        }
+
+        // تحديث سلة التسوق
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let count = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.classList.add('cart-item');
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${item.price.toFixed(2)} ر.س</div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                            <span class="item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">إزالة</button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            totalPriceElement.textContent = total.toFixed(2);
+            cartCount.textContent = count;
+            
+            // إضافة مستمعي الأحداث للأزرار الجديدة
+            document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.getAttribute('data-id'));
+                    updateQuantity(id, -1);
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.getAttribute('data-id'));
+                    updateQuantity(id, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.getAttribute('data-id'));
+                    removeFromCart(id);
+                });
+            });
+        }
+
+        // تحديث كمية العنصر
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // إزالة العنصر من السلة
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        // إتمام الطلب
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('سلة التسوق فارغة. أضف بعض العناصر قبل إتمام الطلب.');
+            } else {
+                alert(`تم إرسال طلبك بنجاح! المجموع: ${totalPriceElement.textContent} ر.س`);
+                cart = [];
+                updateCart();
+                cartSidebar.classList.remove('open');
+            }
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الطعام - مطعم النخبة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFD700;
+            --light: #FFF8DC;
+            --dark: #5D4037;
+            --text: #3E2723;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fef9f3 0%, #fff8f0 100%);
+            color: var(--text);
+            direction: rtl;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* أنيميشن الدخول */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px var(--accent);
+            }
+            50% {
+                box-shadow: 0 0 20px var(--accent);
+            }
+            100% {
+                box-shadow: 0 0 5px var(--accent);
+            }
+        }
+        
+        /* رأس الصفحة مع أنيميشن */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .logo-icon {
+            font-size: 40px;
+            margin-left: 15px;
+            color: var(--accent);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .restaurant-info {
+            text-align: left;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .restaurant-info p {
+            margin: 5px 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .restaurant-info i {
+            margin-left: 8px;
+            color: var(--accent);
+        }
+        
+        /* قسم الهيرو مع أنيميشن */
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.8)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out 0.7s both, pulse 2s infinite 2s;
+        }
+        
+        .cta-button:hover {
+            background-color: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* قسم QR Code مع أنيميشن */
+        .qr-section {
+            background: white;
+            padding: 60px 0;
+            margin: 50px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .qr-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .qr-section h2 {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .qr-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .qr-container {
+            display: inline-block;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-weight: bold;
+            color: var(--primary);
+            border: 3px dashed var(--secondary);
+            animation: glow 2s infinite;
+        }
+        
+        .qr-instructions {
+            margin-top: 20px;
+            font-size: 18px;
+            color: var(--dark);
+            font-weight: 600;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        /* تصنيفات القائمة مع أنيميشن */
+        .categories {
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .categories h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .categories h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 0;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+        .category-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card.active {
+            border: 3px solid var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .category-image {
+            height: 160px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+        
+        .category-name {
+            padding: 20px;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-name i {
+            margin-left: 10px;
+            font-size: 24px;
+            color: var(--secondary);
+        }
+        
+        /* عناصر القائمة مع أنيميشن */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-item:hover .item-image img {
+            transform: scale(1.1);
+        }
+        
+        .item-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        
+        .item-details {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .item-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-price {
+            color: var(--secondary);
+            font-size: 26px;
+            font-weight: 800;
+        }
+        
+        .item-description {
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            color: var(--secondary);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .item-calories, .item-prep-time {
+            display: flex;
+            align-items: center;
+        }
+        
+        .item-calories i, .item-prep-time i {
+            margin-left: 5px;
+            color: var(--primary);
+        }
+        
+        /* تذييل الصفحة مع أنيميشن */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            text-align: right;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50%;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-section p, 
+        .footer-section a {
+            color: #e0e0e0;
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .social-links a:nth-child(1) { animation-delay: 0s; }
+        .social-links a:nth-child(2) { animation-delay: 0.5s; }
+        .social-links a:nth-child(3) { animation-delay: 1s; }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+            color: #bdbdbd;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .restaurant-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories h2 {
+                font-size: 32px;
+            }
+            
+            .item-title {
+                font-size: 20px;
+            }
+            
+            .item-price {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils logo-icon"></i>
+                    مطعم النخبة
+                </div>
+                <div class="restaurant-info">
+                    <p><i class="fas fa-phone"></i> ٠١٢٣٤٥٦٧٨٩</p>
+                    <p><i class="fas fa-clock"></i> ١٠:٠٠ ص - ١٢:٠٠ ص</p>
+                    <p><i class="fas fa-map-marker-alt"></i> المدينة، الشارع الرئيسي</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <h1>أشهى المأكولات بأفضل الأسعار</h1>
+            <p>استمتع بتجربة طعام فريدة مع قائمتنا المميزة والمتنوعة</p>
+            <a href="#menu" class="cta-button">استعرض القائمة</a>
+        </div>
+    </section>
+
+    <!-- قسم QR Code -->
+    <section class="qr-section">
+        <div class="container">
+            <h2>قائمة الطعام الرقمية</h2>
+            <p>مسح رمز الاستجابة السريعة لعرض قائمة الطعام على هاتفك</p>
+            
+            <div class="qr-container">
+                <div class="qr-code">
+                    <div id="qrcode">
+                        <i class="fas fa-qrcode" style="font-size: 80px; color: #8B4513;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="qr-instructions">استخدم كاميرا هاتفك لمسح الرمز أعلاه أو انقر على أيقونة الكاميرا في تطبيق المسح</p>
+        </div>
+    </section>
+
+    <!-- القائمة -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="categories">
+                <h2>قائمة الطعام</h2>
+                
+                <!-- شبكة التصنيفات -->
+                <div class="category-grid">
+                    <div class="category-card active" data-category="all">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="الكل">
+                        </div>
+                        <div class="category-name">
+                            <i class="fas fa-th-large"></i> جميع الأصناف
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="meals">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="الوجبات الرئيسية">
+                        </div>
+                        <div class="category-name">
+                            <i class="fas fa-utensils"></i> الوجبات الرئيسية
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="sandwiches">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="سندويشات">
+                        </div>
+                        <div class="category-name">
+                            <i class="fas fa-hamburger"></i> سندويشات
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="appetizers">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="المقبلات">
+                        </div>
+                        <div class="category-name">
+                            <i class="fas fa-pepper-hot"></i> المقبلات
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" data-category="drinks">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="المشروبات">
+                        </div>
+                        <div class="category-name">
+                            <i class="fas fa-glass-whiskey"></i> المشروبات
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-items">
+                <!-- سيتم إضافة عناصر القائمة هنا ديناميكيًا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المطعم</h3>
+                    <p>نقدم أشهى المأكولات بأعلى معايير الجودة والنظافة، مع خدمة سريعة وطعم لا يقاوم.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ساعات العمل</h3>
+                    <p>السبت - الخميس: ١٠:٠٠ ص - ١٢:٠٠ ص</p>
+                    <p>الجمعة: ١:٠٠ م - ١٢:٠٠ ص</p>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>الهاتف: ٠١٢٣٤٥٦٧٨٩</p>
+                    <p>الإيميل: info@elite-restaurant.com</p>
+                    <p>العنوان: المدينة، الشارع الرئيسي</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 مطعم النخبة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات القائمة
+        const menuItems = [
+            {
+                id: 1,
+                name: "وجبة الدجاج المقلي الكلاسيكية",
+                description: "قطع دجاج مقلي مقرمش مع البطاطس المقلية، خبز الذرة، والصلصة الخاصة. وجبة متكاملة تقدم مع مشروب وقطعة حلوى.",
+                price: 25.00,
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "الأكثر طلباً",
+                calories: "650 سعرة",
+                prepTime: "15 دقيقة"
+            },
+            {
+                id: 2,
+                name: "وجبة الدجاج المشوي",
+                description: "قطع دجاج مشوي بخلطة خاصة مع الأرز البسمتي، سلطة طازجة، وخبز. وجبة صحية ولذيذة.",
+                price: 30.00,
+                category: "meals",
+                image: "https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "صحي",
+                calories: "580 سعرة",
+                prepTime: "20 دقيقة"
+            },
+            {
+                id: 3,
+                name: "برجر الدجاج المقرمش",
+                description: "برجر دجاج مقرمش مع الخس، الطماطم، البصل، والمايونيز الخاص. يقدم مع بطاطس مقلية.",
+                price: 18.00,
+                category: "sandwiches",
+                image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "جديد",
+                calories: "520 سعرة",
+                prepTime: "10 دقيقة"
+            },
+            {
+                id: 4,
+                name: "سندويش شاورما الدجاج",
+                description: "شاورما دجاج مع الخضار الطازجة والصلصة الخاصة في خبز طازج. نكهة شرقية أصيلة.",
+                price: 16.00,
+                category: "sandwiches",
+                image: "https://images.unsplash.com/photo-1606755962773-d324e76428c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                calories: "480 سعرة",
+                prepTime: "8 دقيقة"
+            },
+            {
+                id: 5,
+                name: "بطاطس مقلية",
+                description: "بطاطس مقلية مقرمشة مع الصلصة الخاصة. مثالية كمقبلات أو وجبة خفيفة.",
+                price: 8.00,
+                category: "appetizers",
+                image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                calories: "320 سعرة",
+                prepTime: "7 دقيقة"
+            },
+            {
+                id: 6,
+                name: "أجنحة دجاج حارة",
+                description: "أجنحة دجاج مقلية مع الصلصة الحارة الخاصة. تقدم مع صلصة الجبنة أو الزبادي.",
+                price: 22.00,
+                category: "appetizers",
+                image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "حار",
+                calories: "450 سعرة",
+                prepTime: "12 دقيقة"
+            },
+            {
+                id: 7,
+                name: "مشروبات غازية",
+                description: "بيبسي، ميرندا، سفن أب (حجم وسط). مشروبات منعشة تقدم مثلجة.",
+                price: 5.00,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                calories: "150 سعرة",
+                prepTime: "2 دقيقة"
+            },
+            {
+                id: 8,
+                name: "عصير برتقال طازج",
+                description: "عصير برتقال طازج 100%. غني بفيتامين سي ومنعش في أي وقت.",
+                price: 12.00,
+                category: "drinks",
+                image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                badge: "طازج",
+                calories: "110 سعرة",
+                prepTime: "5 دقيقة"
+            }
+        ];
+
+        // عناصر DOM
+        const categoryCards = document.querySelectorAll('.category-card');
+        const menuItemsContainer = document.querySelector('.menu-items');
+
+        // عرض عناصر القائمة
+        function renderMenuItems(category = 'all') {
+            menuItemsContainer.innerHTML = '';
+            
+            const filteredItems = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+            
+            filteredItems.forEach((item, index) => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.classList.add('menu-item');
+                menuItemElement.setAttribute('data-category', item.category);
+                menuItemElement.style.animationDelay = `${index * 0.1}s`;
+                
+                let badgeHtml = '';
+                if (item.badge) {
+                    badgeHtml = `<div class="item-badge">${item.badge}</div>`;
+                }
+                
+                menuItemElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                        ${badgeHtml}
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title">
+                            <span>${item.name}</span>
+                            <span class="item-price">${item.price.toFixed(2)} ر.س</span>
+                        </div>
+                        <p class="item-description">${item.description}</p>
+                        <div class="item-meta">
+                            <div class="item-calories">
+                                <i class="fas fa-fire"></i> ${item.calories}
+                            </div>
+                            <div class="item-prep-time">
+                                <i class="fas fa-clock"></i> ${item.prepTime}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                menuItemsContainer.appendChild(menuItemElement);
+            });
+        }
+
+        // تصفية العناصر حسب التصنيف
+        function filterMenuItems(category) {
+            // إزالة النشاط من جميع البطاقات
+            categoryCards.forEach(card => card.classList.remove('active'));
+            
+            // إضافة النشاط للبطاقة المختارة
+            const selectedCard = document.querySelector(`.category-card[data-category="${category}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('active');
+            }
+            
+            // إخفاء جميع العناصر ثم إظهار المناسب منها
+            const allItems = document.querySelectorAll('.menu-item');
+            
+            allItems.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // إذا لم يكن هناك عناصر معروضة، إعادة إنشاء القائمة
+            if (document.querySelectorAll('.menu-item[style*="display: block"]').length === 0) {
+                renderMenuItems(category);
+            }
+        }
+
+        // إضافة مستمعي الأحداث لبطاقات التصنيف
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                filterMenuItems(category);
+            });
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenuItems();
+            
+            // إضافة تأثيرات عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر للأنيميشن عند التمرير
+            document.querySelectorAll('.menu-item, .category-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
